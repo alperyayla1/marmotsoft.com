@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Marmotsoft — Independent software studio. Small tools built with care.">
+<meta property="og:title" content="Marmotsoft">
+<meta property="og:description" content="Independent software studio. Productivity tools, games, utilities.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marmotsoft.com">
+<title>Marmotsoft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c0e;
+    --surface: #131316;
+    --surface2: #1a1a1f;
+    --border: rgba(255,255,255,0.06);
+    --border-h: rgba(255,255,255,0.13);
+    --text: #e8e8e6;
+    --muted: #6b6b72;
+    --accent: #c8b8f0;
+    --accent2: #8fd4b8;
+    --steam: #5b8db8;
+    --direct: #8fd4b8;
+    --bmac: #f5c842;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(12,12,14,0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .bmac-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid rgba(245,200,66,0.3);
+    color: var(--bmac);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 1rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .bmac-btn:hover {
+    background: rgba(245,200,66,0.07);
+    border-color: rgba(245,200,66,0.55);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 9rem 2.5rem 3.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-title .dim { color: var(--muted); }
+  .hero-title .accent { color: var(--accent); }
+
+  .hero-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 380px;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    padding: 0 2.5rem;
+    max-width: 860px;
+    margin: 3rem auto 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* APP GRID */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    max-width: 860px;
+    margin: 0 auto 5rem;
+    padding: 0 2.5rem;
+  }
+
+  .app-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .app-card:hover {
+    border-color: var(--border-h);
+    background: var(--surface2);
+  }
+
+  .app-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .app-img-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+  }
+
+  .app-body {
+    padding: 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .app-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .app-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    line-height: 1.6;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .app-footer {
+    padding: 0.9rem 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .platform-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 2rem;
+    font-weight: 500;
+  }
+
+  .badge-steam {
+    color: var(--steam);
+    background: rgba(91,141,184,0.1);
+    border: 1px solid rgba(91,141,184,0.2);
+  }
+
+  .badge-direct {
+    color: var(--direct);
+    background: rgba(143,212,184,0.08);
+    border: 1px solid rgba(143,212,184,0.18);
+  }
+
+  .app-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    transition: color 0.2s;
+  }
+
+  .app-link:hover { color: var(--text); }
+  .app-link:hover .arrow { transform: translate(2px, -2px); }
+
+  .arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+    font-size: 11px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.8rem 2.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 2.5rem; }
+    .app-grid { padding: 0 1.25rem; }
+    .section-label { padding: 0 1.25rem; }
+    footer { padding: 1.5rem 1.25rem; flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Marmot<span>soft</span></a>
+  <!-- TODO: Replace href with your Buy Me a Coffee URL e.g. https://buymeacoffee.com/marmotsoft -->
+  <a class="bmac-btn" href="https://buymeacoffee.com/YOURUSERNAME" target="_blank" rel="noopener">
+    ☕ buy me a coffee
+  </a>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">Independent software</p>
+  <h1 class="hero-title">
+    Small tools.<br>
+    <span class="accent">Built with</span><br>
+    <span class="dim">care.</span>
+  </h1>
+  <p class="hero-sub">A solo dev studio. Productivity tools, games, utilities — free or pay-what-you-want.</p>
+</section>
+
+<div class="section-label"><span>apps</span></div>
+
+<div class="app-grid">
+
+  <!-- QUEUE COMPANION -->
+  <div class="app-card">
+    <!-- TODO: Replace src with your own screenshot or hosted image -->
+    <img class="app-img"
+      src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3208140/header.jpg"
+      alt="Queue Companion screenshot"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div class="app-img-placeholder">🎵</div>
+    <div class="app-body">
+      <div class="app-name">Queue Companion</div>
+      <div class="app-desc">Music player, YouTube downloader, book reader, aim trainer, habit tracker — all in one.</div>
+    </div>
+    <div class="app-footer">
+      <span class="platform-badge badge-direct">Direct</span>
+      <!-- TODO: Replace href with your direct download link -->
+      <a class="app-link" href="https://YOUR_DOWNLOAD_LINK" target="_blank" rel="noopener">
+        download <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- STUDY WITH ME -->
+  <div class="app-card">
+    <img class="app-img"
+      src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2835130/header.jpg"
+      alt="Study With Me screenshot"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div class="app-img-placeholder">📖</div>
+    <div class="app-body">
+      <div class="app-name">Study With Me</div>
+      <div class="app-desc">Ambient study sessions. Lo-fi atmosphere, focus timer, distraction-free.</div>
+    </div>
+    <div class="app-footer">
+      <span class="platform-badge badge-steam">Steam</span>
+      <a class="app-link" href="https://store.steampowered.com/app/2835130/" target="_blank" rel="noopener">
+        get it <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- BLINDFOLD CHESS -->
+  <div class="app-card">
+    <img class="app-img"
+      src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3288370/header.jpg"
+      alt="Blindfold Chess screenshot"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div class="app-img-placeholder">♟</div>
+    <div class="app-body">
+      <div class="app-name">Blindfold Chess</div>
+      <div class="app-desc">Play chess without the board. Multiplayer, Stockfish AI, visualization training.</div>
+    </div>
+    <div class="app-footer">
+      <span class="platform-badge badge-steam">Steam</span>
+      <a class="app-link" href="https://store.steampowered.com/app/3288370/" target="_blank" rel="noopener">
+        get it <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 Marmotsoft</p>
+  <p>all apps free or pay-what-you-want</p>
+</footer>
+
+</body>
+</html>
